@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dungeons and Martin | A full ray tracing game by Martin Chow</title>
+    <meta name="description" content="Dungeons and Martin is a full ray tracing game: an auto-battling dungeon crawler in Unreal Engine 5, path traced in real time. How it works, and the papers behind it." />
+    <meta name="theme-color" content="#080b1d" />
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="vendor/three.bundle.min.js" />
+  </head>
+  <body class="night">
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+      <a class="home" href="index.html">Martin Chow</a>
+      <nav aria-label="Main">
+        <a class="extra" aria-current="page" href="project-dungeons-and-martin.html">Dungeons and Martin</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
+
+    <div class="scene-back in-hall"><canvas id="scene" aria-hidden="true"></canvas></div>
+
+    <main id="main">
+      <section class="stage game" data-shot="hall">
+        <h1>Dungeons and Martin</h1>
+        <p class="claim">A full ray tracing game.</p>
+        <p>A dungeon crawler where the battles fight themselves. Send Martin, Rin, Sora and Pip up ten floors of a demon tower, pick their jobs and gear, and see whether they survive the Reaper at the top. In development, in C++ and Unreal Engine 5.</p>
+        <div class="actions"><a class="btn main" href="#raytracing">How the ray tracing works</a><a class="btn" href="#papers">The papers</a></div>
+      </section>
+
+      <div data-covers-scene>
+        <section class="sheet night" id="raytracing">
+          <div class="wrap">
+            <h2>Every pixel starts as a ray</h2>
+            <p class="intro">There are no baked lights and no rasterized picture underneath. By default the 3D scene is drawn by a path tracer, live, while you play. One picture goes through three steps.</p>
+            <ol class="steps">
+              <li>
+                <h3>Trace</h3>
+                <p>Unreal Engine’s path tracer sends one light path through every pixel, with up to four bounces. Sky, moon, torches and glowing stone all light the hall this way.</p>
+              </li>
+              <li>
+                <h3>Remember</h3>
+                <p>One path is mostly noise. A history buffer I added finds where each pixel was in the last picture, checks that depth, color and direction still match, and averages up to 64 pictures. Where the light changes, it lets go of the old ones.</p>
+              </li>
+              <li>
+                <h3>Clean up</h3>
+                <p>A neural denoiser, Intel Open Image Denoise, removes the noise that is left. It runs on the graphics card, on top of the averaged picture.</p>
+              </li>
+            </ol>
+            <p class="note">What is not traced: clouds and air are ray marched and light the scene as a sky picture. Floor mist, the glow around fires and drifting sparks are added after tracing, and the menus are drawn on top. Pressing G switches to a faster mode that rasterizes the picture and ray traces its light, shadows and reflections.</p>
+          </div>
+        </section>
+
+        <section class="sheet night" id="papers">
+          <div class="wrap">
+            <h2>The papers behind it</h2>
+            <ul class="paper-list">
+            <li class="window">
+              <h3>Importance Sampling for Production Rendering</h3>
+              <p class="by">Colbert, Premože and François, SIGGRAPH 2010 course</p>
+              <p>Every bounce draws light directions from the sky picture and from the material, and combines both with multiple importance sampling. That is what keeps one path per pixel usable.</p>
+              <a href="https://history.siggraph.org/?p=57060" target="_blank" rel="noopener">Course page at the SIGGRAPH archive</a>
+            </li>
+            <li class="window">
+              <h3>A Scalable and Production Ready Sky and Atmosphere Rendering Technique</h3>
+              <p class="by">Sébastien Hillaire, EGSR 2020, Computer Graphics Forum</p>
+              <p>The day sky, through Unreal’s Sky Atmosphere, which implements this paper. The sky is captured all the time and lights the scene.</p>
+              <a href="https://diglib.eg.org/handle/10.1111/cgf14050" target="_blank" rel="noopener">Paper at the Eurographics library</a>
+            </li>
+            <li class="window">
+              <h3>A Physically-Based Night Sky Model</h3>
+              <p class="by">Jensen, Durand, Stark, Premože, Dorsey and Shirley, SIGGRAPH 2001</p>
+              <p>The night sky, in a simplified form: the moon with its true phase and the stars. The stars are random instead of from a catalogue, and the moon is larger and brighter than the real one.</p>
+              <a href="https://cseweb.ucsd.edu/~henrik/papers/nightsky/" target="_blank" rel="noopener">Paper page at UC San Diego</a>
+            </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="sheet night">
+          <div class="wrap">
+            <h2>Try it: a path tracer in your browser</h2>
+            <p class="intro">A toy scene, traced live on your graphics card. It is not the game’s code, but it shows two of the same ideas: where to look for light, and why remembering pictures helps.</p>
+            <div id="tracer">
+              <canvas tabindex="0" role="img" aria-label="A path traced scene with two slimes, a steel ball and a golden ball between two fires. Drag or use the arrow keys to turn it."></canvas>
+              <div class="controls">
+                <fieldset>
+                  <legend>Look for light by</legend>
+                  <label><input type="radio" name="sampling" value="0" /> the material only</label>
+                  <label><input type="radio" name="sampling" value="1" /> the lights only</label>
+                  <label><input type="radio" name="sampling" value="2" checked /> both, combined</label>
+                </fieldset>
+                <label><input type="checkbox" checked /> Remember earlier pictures</label>
+                <p class="hint">Pictures averaged: <strong data-count>0</strong></p>
+                <p class="hint">Drag to turn. Switch the memory off to see what a single path per pixel looks like.</p>
+              </div>
+              <p class="sorry">This demo needs WebGL 2 with floating point pictures, which this browser does not offer.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sheet day">
+          <div class="wrap" style="padding-top: clamp(4rem, 9vw, 8rem)">
+            <h2>How a run goes</h2>
+            <p class="intro">Set up, battle, level up, collect. Battles are deterministic: the same board and the same seed always play out the same way, so every fight can be replayed. These pictures are from an earlier build, before the path traced hall.</p>
+            <div class="shots">
+              <figure><img src="images/game/battle.webp" width="1066" height="666" loading="lazy" alt="Four heroes on a tiled board facing two skeleton soldiers and a slime, with a turn order bar on the left" /><figcaption>The bar on the left shows who acts next.</figcaption></figure>
+              <figure><img src="images/game/skill.webp" width="1066" height="666" loading="lazy" alt="Martin uses the skill Frying Pan Justice on a goblin" /><figcaption>Martin’s first skill is Frying Pan Justice.</figcaption></figure>
+              <figure><img src="images/game/level-up.webp" width="1066" height="666" loading="lazy" alt="The four heroes on podiums with their level and stat points" /><figcaption>Whoever is still standing gets experience.</figcaption></figure>
+              <figure><img src="images/game/potion-shop.webp" width="1066" height="666" loading="lazy" alt="The potion shop in town, with potion refills for each hero" /><figcaption>The town after floor five refills potions for free.</figcaption></figure>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>© <span data-year>2026</span> Sheung Him Martin Chow. All rights reserved.</span>
+      <div>
+        <a href="https://github.com/mcchow" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sheung-him-martin-chow/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+    <script src="js/site.js" type="module"></script>
+    <script src="js/scene.js" type="module"></script>
+    <script src="js/pathtracer.js" type="module"></script>
+  </body>
+</html>

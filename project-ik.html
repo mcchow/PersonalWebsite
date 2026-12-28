@@ -3,23 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Inverse Kinematics System | Martin Chow Portfolio</title>
+    <title>Inverse Kinematics System | Martin Chow</title>
+    <meta name="description" content="Inverse Kinematics System, a project by Martin Chow." />
+    <meta name="theme-color" content="#080b1d" />
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <div class="page">
-      <header>
-        <div class="hero-name">Martin Chow</div>
-        <div class="hero-title-large">Software &amp; Graphics Developer</div>
-        <div class="nav-links-center">
-          <a href="index.html#projects">Projects</a>
-          <a href="index.html#about">About</a>
-          <a href="index.html#contact">Contact</a>
-          <a href="Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        </div>
-      </header>
+  <body class="day">
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+      <a class="home" href="index.html">Martin Chow</a>
+      <nav aria-label="Main">
+        <a class="extra" href="project-dungeons-and-martin.html">Dungeons and Martin</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
 
-      <main>
+    <main id="main">
         <section class="section project-page ik-project-page">
           <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
 
@@ -80,23 +83,15 @@
             </div>
           </div>
         </section>
-      </main>
+    </main>
 
-      <footer>
-        <div class="footer-inner">
-          <div>
-            © <span id="year"></span> Sheung Him Martin Chow. All rights
-            reserved.
-          </div>
-          <div class="footer-links">
-            <a href="https://github.com/mcchow" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/in/sheung-him-martin-chow/" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-      </footer>
-    </div>
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+    <footer>
+      <span>© <span data-year>2026</span> Sheung Him Martin Chow. All rights reserved.</span>
+      <div>
+        <a href="https://github.com/mcchow" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sheung-him-martin-chow/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+    <script src="js/site.js" type="module"></script>
   </body>
 </html>

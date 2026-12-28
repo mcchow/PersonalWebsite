@@ -3,173 +3,187 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Martin Chow | Software & Graphics Developer</title>
+    <title>Martin Chow | Software &amp; Graphics Developer</title>
+    <meta name="description" content="Martin Chow builds real-time renderers, game engines and games, including Dungeons and Martin, a full ray tracing game in Unreal Engine 5." />
+    <meta name="theme-color" content="#080b1d" />
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="vendor/three.bundle.min.js" />
   </head>
+  <body class="night">
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+      <a class="home" href="index.html">Martin Chow</a>
+      <nav aria-label="Main">
+        <a class="extra" href="project-dungeons-and-martin.html">Dungeons and Martin</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
 
-  <body>
-    <div class="page">
-      <!-- HEADER -->
-      <header>
-        <div class="hero-name">Martin Chow</div>
-        <div class="hero-title-large">Software & Graphics Developer</div>
+    <div class="scene-back"><canvas id="scene" aria-hidden="true"></canvas></div>
 
-        <div class="nav-links-center">
-          <a href="index.html#projects">Projects</a>
-          <a href="index.html#about">About</a>
-          <a href="index.html#contact">Contact</a>
-          <a href="Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <main id="main">
+      <section class="stage hero" data-shot="tower">
+        <h1>Martin<br />Chow</h1>
+        <p class="lead">I build real‑time renderers, game engines and the games that run on them.</p>
+        <p class="open">Open to roles in graphics, engine, tools or gameplay programming: internships, junior or full‑time (F‑1 OPT eligible).</p>
+        <div class="actions">
+          <a class="btn main" href="#game">See the new game</a>
+          <a class="btn" href="Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </div>
-      </header>
+      </section>
 
-      <main>
-        <!-- HERO -->
-        <section class="section hero" id="home">
-          <div>
-            <h1 class="hero-title">
-              Building <span class="hero-highlight">real‑time systems</span> and
-              creating
-              <span class="hero-highlight">graphics‑driven tools</span> for
-              modern games.
-            </h1>
+      <div class="gap" aria-hidden="true"></div>
 
-            <p class="hero-subtitle">
-              I’m a C++ developer with experience in graphics programming,
-              engine architecture, and gameplay‑supporting tools. I enjoy
-              working on rendering features, animation systems, and editor
-              workflows that help teams iterate quickly and bring ideas to life.
-            </p>
+      <section class="stage game" id="game" data-shot="hall">
+        <h2>Dungeons and Martin</h2>
+        <p class="claim">A full ray tracing game.</p>
+        <p>Four heroes climb a demon tower and fight on their own; you choose their jobs, their gear and where they stand. Made with C++ in Unreal Engine 5, and path traced while you play. The tower and the heroes behind this text are the game’s own models.</p>
+        <div class="actions"><a class="btn main" href="project-dungeons-and-martin.html">How the ray tracing works</a></div>
+      </section>
 
-            <div class="hero-tags">
-              <span class="tag">C++</span>
-              <span class="tag">Graphics</span>
-              <span class="tag">Rendering</span>
-              <span class="tag">Engine Systems</span>
-              <span class="tag">Tools</span>
-              <span class="tag">Animation</span>
-              <span class="tag">Lua</span>
-              <span class="tag">Unity / C#</span>
-              <span class="tag">Unreal Blueprint</span>
-            </div>
+      <div class="gap" aria-hidden="true"></div>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">View Projects</a>
-              <a class="btn" href="Resume.pdf" target="_blank" rel="noopener"
-                >Download Resume</a
-              >
-            </div>
-          </div>
+      <section class="stage game" data-shot="hall">
+        <div class="window">
+          <h3>Papers behind the ray tracing</h3>
+          <ul class="papers">
+            <li><cite>Importance Sampling for Production Rendering</cite><span>Colbert, Premože and François, SIGGRAPH 2010 course</span></li>
+            <li><cite>A Scalable and Production Ready Sky and Atmosphere Rendering Technique</cite><span>Sébastien Hillaire, EGSR 2020, Computer Graphics Forum</span></li>
+            <li><cite>A Physically-Based Night Sky Model</cite><span>Jensen, Durand, Stark, Premože, Dorsey and Shirley, SIGGRAPH 2001</span></li>
+          </ul>
+        </div>
+      </section>
 
-          <aside class="hero-right">
-            <div class="hero-right-title">Currently</div>
-
-            <div class="hero-right-main">
-              Open to roles in graphics, engine, tools, or gameplay‑related
-              programming.
-            </div>
-
-            <ul class="hero-right-list">
-              <li>
-                • Vulkan Real‑Time Ray Tracing Renderer — TLAS/BLAS, PBR,
-                reflections, soft shadows, RTX shader pipelines
-              </li>
-              <li>
-                • Offline CPU Ray Tracer — BVH path tracer with global
-                illumination, refraction, soft shadows, and HDR IBL
-              </li>
-              <li>
-                • LuareEye Engine — custom C++ engine with rendering, animation,
-                and editor tooling
-              </li>
-              <li>
-                • Color Puzzle World — 3D puzzle game with Lua scripting,
-                physics, and engine features
-              </li>
-              <li>
-                • Seeking internships, junior, or full‑time opportunities in
-                graphics or engine development (F‑1 OPT eligible)
-              </li>
-            </ul>
-          </aside>
-        </section>
-
-        <!-- LATEST GAME -->
-        <section class="section latest-game" id="latest-game">
-          <div class="latest-game-heading">
-            <div>
-              <div class="section-kicker">Latest Game</div>
-              <h2 class="section-title" id="latestGameTitle">GAM551 BounceBack</h2>
-            </div>
-            <p id="latestGameDescription">A gameplay preview from my latest game project.</p>
-          </div>
-
-          <div class="latest-game-showcase">
-            <button class="latest-game-btn" id="latestGamePrev" type="button" aria-label="Show previous latest game">&#8592;</button>
-            <div class="latest-game-media">
-              <video
-                class="latest-game-video"
-                controls
-                preload="metadata"
-                id="latestGameVideo"
-                aria-label="GAM551 BounceBack gameplay preview"
-              >
-                <source src="GAM551%20BounceBack.mp4" type="video/mp4" />
-                Your browser does not support the video element.
-              </video>
-            </div>
-            <button class="latest-game-btn" id="latestGameNext" type="button" aria-label="Show next latest game">&#8594;</button>
-          </div>
-
-          <div class="latest-game-footer">
-            <span id="latestGameCount">1 / 2</span>
-            <a class="view-project-btn" href="project-luareeye.html" id="latestGameLink">View BounceBack Details &#8594;</a>
-          </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section class="section" id="projects">
-          <h2 class="section-title">Projects</h2>
-
-          <div class="category-filters">
-            <button class="filter-btn active" data-category="all">
-              All Projects
-            </button>
-            <button class="filter-btn" data-category="engine">Engine</button>
-            <button class="filter-btn" data-category="graphics">
-              Graphics
-            </button>
-            <button class="filter-btn" data-category="animation">
-              Animation
-            </button>
-            <button class="filter-btn" data-category="physics">Physics</button>
-            <button class="filter-btn" data-category="ai">AI</button>
-            <button class="filter-btn" data-category="unity">Unity</button>
-            <button class="filter-btn" data-category="unreal">
-              Unreal Engine
-            </button>
-          </div>
-
-          <div class="carousel-container">
-            <button class="carousel-btn prev-btn" id="prevBtn">‹</button>
-
-            <div class="carousel-track-container">
-              <div class="carousel-track" id="carouselTrack">
-                <!-- JS injects project cards -->
+      <div data-covers-scene>
+        <section class="sheet day">
+          <div class="wrap">
+            <h2>Games on my own engines</h2>
+            <div class="films">
+              <div>
+                <video controls preload="none" playsinline poster="images/posters/bounceback.webp" src="GAM551%20BounceBack.mp4" aria-label="BounceBack gameplay"></video>
+                <h3>BounceBack</h3>
+                <p>A 3D action game on LuareEye, a custom C++ and OpenGL engine. <a href="project-luareeye.html">About the engine</a></p>
+              </div>
+              <div>
+                <video controls preload="none" playsinline poster="images/posters/prism.webp" src="Prism.mp4" aria-label="Prism gameplay"></video>
+                <h3>Prism</h3>
+                <p>A color‑driven puzzle game built with a personal C++ and OpenGL engine. <a href="project-prism.html">About Prism</a></p>
               </div>
             </div>
-
-            <button class="carousel-btn next-btn" id="nextBtn">›</button>
           </div>
-
-          <div class="carousel-indicators" id="carouselIndicators"></div>
         </section>
 
-        <!-- ABOUT -->
-        <section class="section" id="about">
-          <h2 class="section-title">About Me</h2>
+        <section class="sheet day" id="projects">
+          <div class="wrap">
+            <h2>Projects</h2>
+            <div class="filters" role="group" aria-label="Show projects about">
+            <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+            <button type="button" data-filter="engine" aria-pressed="false">Engine</button>
+            <button type="button" data-filter="graphics" aria-pressed="false">Graphics</button>
+            <button type="button" data-filter="animation" aria-pressed="false">Animation</button>
+            <button type="button" data-filter="physics" aria-pressed="false">Physics</button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button type="button" data-filter="unity" aria-pressed="false">Unity</button>
+            <button type="button" data-filter="unreal" aria-pressed="false">Unreal Engine</button>
+            </div>
+            <div class="cards">
+          <article class="card" data-category="unreal">
+            <div class="shot"><img src="images/posters/hall.webp" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-dungeons-and-martin.html">Dungeons and Martin</a></h3>
+            <p>A full ray tracing game: an auto-battling dungeon crawler in Unreal Engine 5, path traced in real time, with a history buffer written for it.</p>
+            <p class="tech">Unreal Engine 5, C++, HLSL, Path Tracing</p>
+          </article>
+          <article class="card" data-category="engine">
+            <div class="shot"><img src="images/posters/bounceback.webp" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-luareeye.html">LuareEye Engine - Bounce Back</a></h3>
+            <p>A game using custom 3D engine with modern rendering pipeline, real‑time animation system, editor tooling, and spatial audio.</p>
+            <p class="tech">C++, OpenGL, GLSL, IMGUI, Bullet Physics</p>
+          </article>
+          <article class="card" data-category="graphics">
+            <div class="shot"><img src="images/vulkan-rt.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-vulkan-rt.html">Vulkan Real‑Time Ray Tracing Renderer</a></h3>
+            <p>A Vulkan renderer featuring real‑time ray tracing with BVH acceleration, reflections, soft shadows, and PBR shading.</p>
+            <p class="tech">C++, Vulkan, GLSL, RTX, BVH</p>
+          </article>
+          <article class="card" data-category="graphics">
+            <div class="shot"><img src="images/cpu_rt_1.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-cpu-raytracer.html">Offline CPU Ray Tracer</a></h3>
+            <p>A CPU-based offline ray tracer supporting global illumination, reflections, refraction, soft shadows, and HDR image‑based lighting (IBL).</p>
+            <p class="tech">C++, CPU Rendering, BVH, Path Tracing, IBL</p>
+          </article>
+          <article class="card" data-category="engine">
+            <div class="shot"><img src="images/colorpuzzle.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-colorpuzzle.html">Juniper Engine - Color Puzzle World</a></h3>
+            <p>3D puzzle adventure with skeletal animation, dynamic lighting, Jolt physics, multithreading, and Lua scripting.</p>
+            <p class="tech">C++, Lua, OpenGL, GLSL, Jolt Physics</p>
+          </article>
+          <article class="card" data-category="physics">
+            <div class="shot"><img src="images/physics-engine.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-physics-engine.html">Custom Physics Engine</a></h3>
+            <p>Real-time physics engine with rigid body dynamics, collision detection, and numerical integration.</p>
+            <p class="tech">C++, OpenGL, GLM, IMGUI</p>
+          </article>
+          <article class="card" data-category="ai">
+            <div class="shot"><img src="images/pokemon-ai_1.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-pokemon-ai.html">Pokémon Battle Reinforcement Learning Agent</a></h3>
+            <p>A Q-learning agent trained on Pokémon Showdown battles, learning strategies through rewards for damage, KOs, and match victories. Supports customizable reward shaping to create unique AI playstyles.</p>
+            <p class="tech">Python, Q-Learning, Reinforcement Learning, Pokémon Showdown API</p>
+          </article>
+          <article class="card" data-category="ai">
+            <div class="shot"><img src="images/pathfinding-bigmap.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-pathfinding-bigmap.html">Large-Scale A* Pathfinding Framework</a></h3>
+            <p>A scalable A* pathfinding framework designed for large maps, optimized for real-time navigation and used as an educational assignment to teach AI search algorithms.</p>
+            <p class="tech">Python, A* Search, Heuristics, AI Navigation</p>
+          </article>
+          <article class="card" data-category="ai">
+            <div class="shot"><img src="images/deeptracer-ai_1.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-deeptracer-ai.html">DeepTracer AI – Protein Structure Prediction</a></h3>
+            <p>An AI system for ultra-fast, fully automated de novo protein complex structure prediction from 3D electron microscopy maps using deep learning and optimization techniques.</p>
+            <p class="tech">Python, Deep Learning, Bioinformatics, EM Data Processing</p>
+          </article>
+          <article class="card" data-category="animation">
+            <div class="shot"><img src="images/spline-editor.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-luareeye.html#spline-editor">Custom Spline Editor – Real‑Time Path &amp; Animation Tool</a></h3>
+            <p>A custom in‑engine spline editing tool built with IMGUI, supporting real‑time path creation, point manipulation, and smooth curve visualization. Includes an animation preview system where characters follow the spline for testing movement, timing, and blending.</p>
+            <p class="tech">C++, IMGUI, Engine Tools, Animation Systems, Real‑Time Visualization</p>
+          </article>
+          <article class="card" data-category="animation">
+            <div class="shot"><img src="images/posters/ik.webp" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-ik.html">Inverse Kinematics System – CCD &amp; Jacobian Solver</a></h3>
+            <p>A real‑time IK testing tool built on top of my custom spline editor, featuring selectable CCD and Jacobian solvers. Supports interactive joint manipulation, solver switching, and character path‑following for evaluating posing, reachability, and animation blending inside the engine.</p>
+            <p class="tech">C++, IMGUI, Inverse Kinematics, CCD, Jacobian Solver, Animation Systems</p>
+          </article>
+          <article class="card" data-category="unity">
+            <div class="shot"><img src="images/lotus-child.png" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-lotus-child.html">Lotus Child – Unity 2D Puzzle Game</a></h3>
+            <p>A serene 2D puzzle‑platformer created in 24 hours for a game jam. Players navigate lilypad‑themed environments, solving spatial logic challenges to reunite a lost child with their guide.</p>
+            <p class="tech">Unity, C#, 2D Physics, Puzzle Design, Game Jam</p>
+          </article>
+          <article class="card" data-category="engine">
+            <div class="shot"><img src="images/posters/prism-card.webp" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-prism.html">Prism - Color Puzzle Game</a></h3>
+            <p>A color-based 3D puzzle game built with a custom C++ and OpenGL engine, featuring collectible-driven gameplay and physics systems.</p>
+            <p class="tech">C++, OpenGL, 3D Rendering, Physics, Game Engine</p>
+          </article>
+          <article class="card" data-category="unreal">
+            <div class="shot"><img src="images/posters/prism-2.webp" alt="" loading="lazy" width="640" height="360" /></div>
+            <h3><a href="project-prism-2.html">Prism 2</a></h3>
+            <p>An Unreal Engine game currently under development, focused on building a polished interactive experience.</p>
+            <p class="tech">Unreal Engine, C++</p>
+          </article>
+            </div>
+          </div>
+        </section>
 
-          <div class="about-grid">
-            <div class="about-text">
+        <section class="sheet day" id="about">
+          <div class="wrap">
+            <h2>About me</h2>
+            <div class="about">
+              <div class="text">
               <p>
                 I’m a developer who enjoys working close to the metal—building
                 rendering systems, engine features, and tools that support
@@ -233,535 +247,38 @@
                 technology while learning from experienced engineers and pushing
                 my technical boundaries.
               </p>
-            </div>
-
-            <aside class="about-box">
-              <h3>Skills & Focus</h3>
-
-              <div class="skills-list">
-                <span class="skill-pill">C++</span>
-                <span class="skill-pill">Graphics Programming</span>
-                <span class="skill-pill">Rendering Pipelines</span>
-                <span class="skill-pill">Vulkan / HLSL</span>
-                <span class="skill-pill">OpenGL / GLSL</span>
-                <span class="skill-pill">Engine Architecture</span>
-                <span class="skill-pill">Animation Systems</span>
-                <span class="skill-pill">Lua Scripting</span>
-                <span class="skill-pill">Unity / C#</span>
-                <span class="skill-pill">Gameplay Prototyping</span>
-                <span class="skill-pill">Unreal Blueprints</span>
-                <span class="skill-pill">Physics Integration</span>
-                <span class="skill-pill">IMGUI Tools</span>
-                <span class="skill-pill">Multithreading</span>
               </div>
-            </aside>
-          </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section class="section" id="contact">
-          <h2 class="section-title">Contact</h2>
-
-          <div class="contact-card">
-            <div class="contact-title">Let’s connect.</div>
-
-            <p class="contact-text">
-              If you're looking for someone who enjoys building graphics
-              systems, tools, and gameplay‑focused tech, I’d love to talk.
-            </p>
-
-            <button class="contact-email" id="copyEmailBtn" type="button">
-              <span id="emailText">chowmartin387@gmail.com</span>
-              <span>⧉</span>
-            </button>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <div class="footer-inner">
-          <div>
-            © <span id="year"></span> Sheung Him Martin Chow. All rights
-            reserved.
-          </div>
-
-          <div class="footer-links">
-            <a
-              href="https://github.com/mcchow"
-              target="_blank"
-              rel="noopener"
-              >GitHub</a
-            >
-            <a
-              href="https://www.linkedin.com/in/sheung-him-martin-chow/"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn</a
-            >
-          </div>
-        </div>
-      </footer>
-    </div>
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      const copyBtn = document.getElementById("copyEmailBtn");
-      const emailSpan = document.getElementById("emailText");
-
-      copyBtn.addEventListener("click", async () => {
-        const email = emailSpan.textContent.trim();
-        try {
-          await navigator.clipboard.writeText(email);
-          const original = emailSpan.textContent;
-          emailSpan.textContent = "Copied!";
-          setTimeout(() => (emailSpan.textContent = original), 1200);
-        } catch (e) {
-          alert("Email: " + email);
-        }
-      });
-
-      // Projects Data
-      const projectsData = [
-        {
-          id: "luareeye",
-          name: "LuareEye Engine - Bounce Back",
-          year: "2025",
-          role: "Engine & Tools Developer",
-          type: "Custom 3D Engine - 3D Action Game",
-          category: "engine",
-          shortDesc:
-            "A game using custom 3D engine with modern rendering pipeline, real‑time animation system, editor tooling, and spatial audio.",
-          techStack: "C++, OpenGL, GLSL, IMGUI, Bullet Physics",
-          image: "images/luareeye.png",
-        },
-        {
-          id: "vulkan-rt",
-          name: "Vulkan Real‑Time Ray Tracing Renderer",
-          year: "2024",
-          role: "Graphics Programmer",
-          type: "Real‑Time Ray Tracing",
-          category: "graphics",
-          shortDesc:
-            "A Vulkan renderer featuring real‑time ray tracing with BVH acceleration, reflections, soft shadows, and PBR shading.",
-          techStack: "C++, Vulkan, GLSL, RTX, BVH",
-          image: "images/vulkan-rt.png",
-        },
-        {
-          id: "cpu-raytracer",
-          name: "Offline CPU Ray Tracer",
-          year: "2023",
-          role: "Graphics Programmer",
-          type: "Offline Renderer",
-          category: "graphics",
-          shortDesc:
-            "A CPU-based offline ray tracer supporting global illumination, reflections, refraction, soft shadows, and HDR image‑based lighting (IBL).",
-          techStack: "C++, CPU Rendering, BVH, Path Tracing, IBL",
-          image: "images/cpu-raytracer.png",
-        },
-        {
-          id: "colorpuzzle",
-          name: "Juniper Engine - Color Puzzle World",
-          year: "2025",
-          role: "Engine & Tools Developer",
-          type: "Custom 3D Engine - 3D Puzzle Game",
-          category: "engine",
-          shortDesc:
-            "3D puzzle adventure with skeletal animation, dynamic lighting, Jolt physics, multithreading, and Lua scripting.",
-          techStack: "C++, Lua, OpenGL, GLSL, Jolt Physics",
-          image: "images/colorpuzzle.png",
-        },
-        {
-          id: "physics-engine",
-          name: "Custom Physics Engine",
-          year: "2024",
-          role: "Physics Programmer",
-          type: "Physics Simulation",
-          category: "physics",
-          shortDesc:
-            "Real-time physics engine with rigid body dynamics, collision detection, and numerical integration.",
-          techStack: "C++, OpenGL, GLM, IMGUI",
-          image: "images/physics-engine.png",
-        },
-        {
-          id: "pokemon-ai",
-          name: "Pokémon Battle Reinforcement Learning Agent",
-          year: "2024",
-          role: "AI Researcher",
-          type: "Reinforcement Learning",
-          category: "ai",
-          shortDesc:
-            "A Q-learning agent trained on Pokémon Showdown battles, learning strategies through rewards for damage, KOs, and match victories. Supports customizable reward shaping to create unique AI playstyles.",
-          techStack:
-            "Python, Q-Learning, Reinforcement Learning, Pokémon Showdown API",
-          image: "images/pokemon-ai.png",
-        },
-        {
-          id: "pathfinding-bigmap",
-          name: "Large-Scale A* Pathfinding Framework",
-          year: "2023",
-          role: "AI Developer / Teaching Assistant",
-          type: "AI Navigation System",
-          category: "ai",
-          shortDesc:
-            "A scalable A* pathfinding framework designed for large maps, optimized for real-time navigation and used as an educational assignment to teach AI search algorithms.",
-          techStack: "Python, A* Search, Heuristics, AI Navigation",
-          image: "images/pathfinding-bigmap.png",
-        },
-        {
-          id: "deeptracer-ai",
-          name: "DeepTracer AI – Protein Structure Prediction",
-          year: "2022",
-          role: "AI Developer",
-          type: "Deep Learning – Bioinformatics",
-          category: "ai",
-          shortDesc:
-            "An AI system for ultra-fast, fully automated de novo protein complex structure prediction from 3D electron microscopy maps using deep learning and optimization techniques.",
-          techStack:
-            "Python, Deep Learning, Bioinformatics, EM Data Processing",
-          image: "images/deeptracer-ai.png",
-        },
-        {
-          id: "spline-editor",
-          name: "Custom Spline Editor – Real‑Time Path & Animation Tool",
-          year: "2024",
-          role: "Tools & Engine Developer",
-          type: "Animation / Engine Tools",
-          category: "animation",
-          shortDesc:
-            "A custom in‑engine spline editing tool built with IMGUI, supporting real‑time path creation, point manipulation, and smooth curve visualization. Includes an animation preview system where characters follow the spline for testing movement, timing, and blending.",
-          techStack:
-            "C++, IMGUI, Engine Tools, Animation Systems, Real‑Time Visualization",
-          image: "images/spline-editor.png",
-        },
-        {
-          id: "ik-system-ccd-jacobian",
-          name: "Inverse Kinematics System – CCD & Jacobian Solver",
-          year: "2024",
-          role: "Animation & Tools Developer",
-          type: "Animation / Character Systems",
-          category: "animation",
-          shortDesc:
-            "A real‑time IK testing tool built on top of my custom spline editor, featuring selectable CCD and Jacobian solvers. Supports interactive joint manipulation, solver switching, and character path‑following for evaluating posing, reachability, and animation blending inside the engine.",
-          techStack:
-            "C++, IMGUI, Inverse Kinematics, CCD, Jacobian Solver, Animation Systems",
-          image: "images/ik-system.png",
-          link: "project-ik.html",
-        },
-        {
-          id: "lotus-child",
-          name: "Lotus Child – Unity 2D Puzzle Game",
-          year: "2024",
-          role: "Game Designer & Programmer",
-          type: "2D Puzzle‑Platformer",
-          category: "unity",
-          shortDesc:
-            "A serene 2D puzzle‑platformer created in 24 hours for a game jam. Players navigate lilypad‑themed environments, solving spatial logic challenges to reunite a lost child with their guide.",
-          techStack: "Unity, C#, 2D Physics, Puzzle Design, Game Jam",
-          image: "images/lotus-child.png",
-        },
-        {
-          id: "prism",
-          name: "Prism - Color Puzzle Game",
-          year: "2025",
-          role: "Game Engine Developer",
-          type: "Custom 3D Engine - Color Puzzle Game",
-          category: "engine",
-          shortDesc:
-            "A color-based 3D puzzle game built with a custom C++ and OpenGL engine, featuring collectible-driven gameplay and physics systems.",
-          techStack: "C++, OpenGL, 3D Rendering, Physics, Game Engine",
-          image:
-            "https://test627424228.wordpress.com/wp-content/uploads/2025/05/prism_2.png?w=1024",
-        },
-        {
-          id: "prism-2",
-          name: "Prism 2",
-          year: "2026",
-          role: "Unreal Engine Developer",
-          type: "Unreal Engine Project",
-          category: "unreal",
-          shortDesc:
-            "An Unreal Engine game currently under development, focused on building a polished interactive experience.",
-          techStack: "Unreal Engine, C++",
-          image: "",
-        },
-      ];
-
-      // Carousel variables
-      let currentPage = 0;
-      let currentCategory = "all";
-      let filteredProjects = [...projectsData];
-      let slidesToShow = 1;
-
-      // DOM elements
-      const track = document.getElementById("carouselTrack");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const indicatorsContainer = document.getElementById("carouselIndicators");
-      const filterButtons = document.querySelectorAll(".filter-btn");
-
-      const latestGames = [
-        {
-          title: "GAM551 BounceBack",
-          description: "A gameplay preview from my latest game project.",
-          source: "GAM551%20BounceBack.mp4",
-          link: "project-luareeye.html",
-          linkLabel: "View BounceBack Details",
-        },
-        {
-          title: "Prism - Color Puzzle Game",
-          description: "A color-driven puzzle game built with a personal C++ and OpenGL engine.",
-          source: "Prism.mp4",
-          link: "project-prism.html",
-          linkLabel: "View Prism Details",
-        },
-      ];
-      let latestGameIndex = 0;
-
-      function updateLatestGame() {
-        const game = latestGames[latestGameIndex];
-        const video = document.getElementById("latestGameVideo");
-        document.getElementById("latestGameTitle").textContent = game.title;
-        document.getElementById("latestGameDescription").textContent = game.description;
-        document.getElementById("latestGameCount").textContent = `${latestGameIndex + 1} / ${latestGames.length}`;
-        document.getElementById("latestGameLink").href = game.link;
-        document.getElementById("latestGameLink").firstChild.textContent = `${game.linkLabel} `;
-        video.setAttribute("aria-label", `${game.title} gameplay preview`);
-        video.pause();
-        video.querySelector("source").src = game.source;
-        video.load();
-      }
-
-      document.getElementById("latestGamePrev").addEventListener("click", () => {
-        latestGameIndex = (latestGameIndex - 1 + latestGames.length) % latestGames.length;
-        updateLatestGame();
-      });
-      document.getElementById("latestGameNext").addEventListener("click", () => {
-        latestGameIndex = (latestGameIndex + 1) % latestGames.length;
-        updateLatestGame();
-      });
-
-      // Helper: Get carousel container (parent of track)
-      function getCarouselContainer() {
-        return track ? track.parentElement : null;
-      }
-
-      // Helper: Ensure proper CSS for carousel to avoid cutting off
-      function applyCarouselStyles() {
-        const container = getCarouselContainer();
-        if (container) {
-          // Ensure overflow hidden on container to clip slides properly
-          container.style.overflow = "hidden";
-          container.style.position = "relative";
-        }
-        if (track) {
-          track.style.display = "flex";
-          track.style.transition = "transform 0.4s ease-out";
-          track.style.willChange = "transform";
-          // Remove any gaps/margins that cause misalignment
-          track.style.gap = "0";
-          track.style.margin = "0";
-          track.style.padding = "0";
-        }
-        // Apply dynamic flex basis to each slide based on slidesToShow
-        const slides = document.querySelectorAll(".carousel-slide");
-        const slidePercent = 100 / slidesToShow;
-        slides.forEach((slide) => {
-          slide.style.flex = `0 0 ${slidePercent}%`;
-          slide.style.margin = "0";
-          slide.style.padding = "0"; // Ensure no extra padding that breaks width calculation
-          slide.style.boxSizing = "border-box";
-        });
-      }
-
-      function updateSlidesToShow() {
-        if (window.innerWidth >= 1200) slidesToShow = 3;
-        else if (window.innerWidth >= 800) slidesToShow = 2;
-        else slidesToShow = 1;
-        // Re-apply styles so each slide gets correct percentage width
-        applyCarouselStyles();
-      }
-
-      function getTotalPages() {
-        if (filteredProjects.length === 0) return 0;
-        return Math.ceil(filteredProjects.length / slidesToShow);
-      }
-
-      // Update carousel position using container width for perfect alignment
-      function updateCarouselPosition() {
-        if (!track) return;
-        const container = getCarouselContainer();
-        if (!container) return;
-
-        const totalPages = getTotalPages();
-        // Clamp current page to valid range
-        if (currentPage >= totalPages && totalPages > 0) {
-          currentPage = totalPages - 1;
-        }
-        if (currentPage < 0) currentPage = 0;
-
-        // Get exact width of the visible area
-        const containerWidth = container.clientWidth;
-        // Translate by full container width * page number
-        const translateX = -(currentPage * containerWidth);
-        track.style.transform = `translateX(${translateX}px)`;
-      }
-
-      function goToPage(page) {
-        const totalPages = getTotalPages();
-        if (totalPages === 0) return;
-        if (page < 0) page = 0;
-        if (page >= totalPages) page = totalPages - 1;
-        if (page === currentPage) return;
-
-        currentPage = page;
-        updateCarouselPosition();
-        updateIndicators();
-      }
-
-      function nextSlide() {
-        const totalPages = getTotalPages();
-        if (currentPage + 1 < totalPages) {
-          goToPage(currentPage + 1);
-        }
-      }
-
-      function prevSlide() {
-        if (currentPage > 0) {
-          goToPage(currentPage - 1);
-        }
-      }
-
-      // Helper function to normalize category for CSS class
-      function getCategoryClass(category) {
-        const lower = category.toLowerCase();
-        if (lower === "ai") return "ai";
-        if (lower === "ue5" || lower === "ue" || lower === "unreal")
-          return "ue5";
-        if (lower === "unity") return "unity";
-        return lower;
-      }
-
-      // Helper for display text
-      function getCategoryDisplay(category) {
-        const lower = category.toLowerCase();
-        if (lower === "ai") return "AI";
-        if (lower === "ue5" || lower === "ue") return "UE5";
-        if (lower === "unity") return "Unity";
-        return category.charAt(0).toUpperCase() + category.slice(1);
-      }
-
-      function renderCarousel() {
-        if (!track) return;
-
-        let html = "";
-        for (let i = 0; i < filteredProjects.length; i++) {
-          const p = filteredProjects[i];
-          html += `
-      <div class="carousel-slide">
-        <div class="project-card-large">
-          <div class="project-image-preview" style="background: linear-gradient(135deg, #1a202c, #0f172a);">
-            <img class="project-preview-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">
-            <div class="preview-placeholder" style="${p.image ? "display:none" : "display:flex"}">${p.name.charAt(0)}</div>
-          </div>
-          <div class="project-card-content">
-            <h3>${p.name}</h3>
-            <div class="project-badge ${p.category}">${getCategoryDisplay(p.category)}</div>
-            
-            <p class="project-short-desc">${p.shortDesc}</p>
-            <div class="project-tech-stack">
-              ${p.techStack
-                .split(",")
-                .slice(0, 3)
-                .map((tech) => `<span>${tech.trim()}</span>`)
-                .join("")}
+              <dl class="skills">
+                <dt>Graphics</dt>
+                <dd>Graphics programming, rendering pipelines, Vulkan / HLSL, OpenGL / GLSL</dd>
+                <dt>Engines and tools</dt>
+                <dd>C++, engine architecture, animation systems, physics integration, IMGUI tools, multithreading</dd>
+                <dt>Gameplay</dt>
+                <dd>Unity / C#, Unreal Blueprints, Lua scripting, gameplay prototyping</dd>
+              </dl>
             </div>
-            <a href="${p.link || `project-${p.id}.html`}" class="view-project-btn">View Details →</a>
           </div>
-        </div>
+        </section>
       </div>
-    `;
-        }
 
-        track.innerHTML = html;
-        currentPage = 0;
+      <section class="stage contact" id="contact" data-shot="dawn">
+        <h2>Let’s connect.</h2>
+        <p>If you’re looking for someone who enjoys building graphics systems, tools and gameplay‑focused tech, I’d love to talk.</p>
+        <div class="actions">
+          <a class="btn main" href="mailto:chowmartin387@gmail.com">chowmartin387@gmail.com</a>
+          <button class="btn" type="button" data-copy="chowmartin387@gmail.com" aria-live="polite">Copy address</button>
+        </div>
+      </section>
+    </main>
 
-        // Apply critical layout styles to prevent cut-off
-        applyCarouselStyles();
-
-        // Force a reflow to ensure dimensions are correct before positioning
-        void track.offsetHeight;
-        updateCarouselPosition();
-        updateIndicators();
-      }
-
-      function updateIndicators() {
-        if (!indicatorsContainer) return;
-
-        const totalPages = getTotalPages();
-        let indicatorsHtml = "";
-        for (let i = 0; i < totalPages; i++) {
-          indicatorsHtml += `<button class="indicator ${i === currentPage ? "active" : ""}" data-page="${i}"></button>`;
-        }
-        indicatorsContainer.innerHTML = indicatorsHtml;
-
-        document.querySelectorAll(".indicator").forEach((ind) => {
-          ind.addEventListener("click", () => {
-            const page = parseInt(ind.getAttribute("data-page"));
-            goToPage(page);
-          });
-        });
-      }
-
-      function filterProjectsByCategory(category) {
-        if (category === "all") {
-          filteredProjects = [...projectsData];
-        } else {
-          filteredProjects = projectsData.filter(
-            (p) => p.category === category,
-          );
-        }
-        currentPage = 0;
-        renderCarousel();
-      }
-
-      // Debounced resize handler - completely refresh carousel dimensions
-      let resizeTimeout;
-      window.addEventListener("resize", () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-          const oldSlidesToShow = slidesToShow;
-          updateSlidesToShow();
-          const totalPages = getTotalPages();
-          if (currentPage >= totalPages && totalPages > 0) {
-            currentPage = totalPages - 1;
-          } else if (totalPages === 0) {
-            currentPage = 0;
-          }
-          // Re-apply styles (flex basis) and update position
-          applyCarouselStyles();
-          updateCarouselPosition();
-          updateIndicators();
-        }, 150);
-      });
-
-      // Event listeners
-      if (prevBtn) prevBtn.addEventListener("click", prevSlide);
-      if (nextBtn) nextBtn.addEventListener("click", nextSlide);
-
-      if (filterButtons) {
-        filterButtons.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            filterButtons.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            const category = btn.getAttribute("data-category");
-            filterProjectsByCategory(category);
-          });
-        });
-      }
-
-      // Initialize
-      updateSlidesToShow();
-      renderCarousel();
-    </script>
+    <footer>
+      <span>© <span data-year>2026</span> Sheung Him Martin Chow. All rights reserved.</span>
+      <div>
+        <a href="https://github.com/mcchow" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sheung-him-martin-chow/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+    <script src="js/site.js" type="module"></script>
+    <script src="js/scene.js" type="module"></script>
   </body>
 </html>
