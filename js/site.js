@@ -1,5 +1,7 @@
 // Small things every page shares: the year, the project filter and the copy button.
 
+"use strict";
+(() => {
 for (const year of document.querySelectorAll("[data-year]")) year.textContent = new Date().getFullYear();
 
 const filters = document.querySelectorAll("[data-filter]");
@@ -24,3 +26,4 @@ copy?.addEventListener("click", async () => {
   }
   setTimeout(() => (copy.textContent = label), 1500);
 });
+})();

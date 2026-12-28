@@ -5,6 +5,8 @@
 // combining both (multiple importance sampling, "Importance Sampling for Production Rendering",
 // SIGGRAPH 2010 course), and averaging many noisy pictures into a clean one.
 
+"use strict";
+(() => {
 const root = document.getElementById("tracer");
 
 const VERTEX = `#version 300 es
@@ -306,3 +308,4 @@ if (root) {
     root.classList.add("unsupported");
   }
 }
+})();

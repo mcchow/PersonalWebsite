@@ -1,13 +1,14 @@
 // The 3D background: the demon tower and the heroes of Dungeons and Martin, drawn with WebGL.
 //
-// The models are the game's own. models/tower-parts.glb holds the 53 building pieces and
-// models/tower-layout.json says where the 690 placed parts go, both exported from the game's
-// Blender scripts. models/party.glb holds the four heroes, the Reaper and their animations.
+// The models are the game's own. models/tower.js holds the 53 building pieces and where
+// the 690 placed parts go, both exported from the game's Blender scripts. models/party.js holds the four heroes, the Reaper and their animations.
 //
 // <canvas id="scene"> covers the window behind the page. Every element with data-shot="name"
 // asks for a camera position from SHOTS; scrolling blends from one to the next.
 
-import * as T from "../vendor/three.bundle.min.js";
+"use strict";
+(() => {
+const T = window.Three; // vendor/three.min.js
 
 const canvas = document.getElementById("scene");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -309,12 +310,9 @@ async function start() {
   renderer.shadowMap.type = T.PCFShadowMap;
 
   const loader = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
-  const base = new URL("../models/", import.meta.url);
-  const [kit, layout, people] = await Promise.all([
-    loader.loadAsync(new URL("tower-parts.glb", base).href),
-    fetch(new URL("tower-layout.json", base)).then((r) => r.json()),
-    loader.loadAsync(new URL("party.glb", base).href),
-  ]);
+  const open = (text) => loader.parseAsync(Uint8Array.from(atob(text), (c) => c.charCodeAt(0)).buffer, "");
+  const layout = window.towerLayout;
+  const [kit, people] = await Promise.all([open(window.towerParts), open(window.partyModel)]);
 
   const scene = new T.Scene();
   scene.fog = new T.FogExp2(0, 0.0021);
@@ -478,3 +476,4 @@ if (canvas) {
   // Without WebGL the still picture behind the canvas stays (see style.css).
   start().catch((error) => { console.warn("The 3D scene could not start:", error); canvas.remove(); });
 }
+})();

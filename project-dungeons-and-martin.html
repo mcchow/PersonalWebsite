@@ -6,9 +6,7 @@
     <title>Dungeons and Martin | A full ray tracing game by Martin Chow</title>
     <meta name="description" content="Dungeons and Martin is a full ray tracing game: an auto-battling dungeon crawler in Unreal Engine 5, path traced in real time. How it works, and the papers behind it." />
     <meta name="theme-color" content="#080b1d" />
-    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
-    <link rel="modulepreload" href="vendor/three.bundle.min.js" />
   </head>
   <body class="night">
     <a class="skip" href="#main">Skip to the content</a>
@@ -126,8 +124,11 @@
         <a href="https://www.linkedin.com/in/sheung-him-martin-chow/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </footer>
-    <script src="js/site.js" type="module"></script>
-    <script src="js/scene.js" type="module"></script>
-    <script src="js/pathtracer.js" type="module"></script>
+    <script src="js/site.js" defer></script>
+    <script src="vendor/three.min.js" defer></script>
+    <script src="models/tower.js" defer></script>
+    <script src="models/party.js" defer></script>
+    <script src="js/scene.js" defer></script>
+    <script src="js/pathtracer.js" defer></script>
   </body>
 </html>
