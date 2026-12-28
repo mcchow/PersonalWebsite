@@ -134,6 +134,7 @@ ul, ol { padding: 0; list-style: none; }
 .skills dt { font: 700 1.15rem/1.2 var(--display); }
 .skills dd { margin: 0.3rem 0 1.4rem; padding-bottom: 1.4rem; border-bottom: 1.5px solid var(--line); color: var(--soft); }
 .skills dd:last-child { border: 0; }
+.skills br { display: block; content: ""; margin-top: 0.5rem; }
 
 .contact h2 { font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; font-stretch: 78%; line-height: 0.86; letter-spacing: -0.03em; }
 .contact p { margin-top: 1.4rem; font-size: 1.15rem; }
